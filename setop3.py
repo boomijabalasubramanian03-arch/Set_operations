@@ -1,0 +1,20 @@
+l = set();f = set();b = set()
+n1 = int(input("ENTER NO OF PERSONS LOGGED IN :"))
+for i in range(0,n1):
+    p1 = input("ENTER THE PERSONS LOGGED IN:")
+    ip1 = input("ENTER IP:")
+    l.add((p1,ip1))
+n2 = int(input("ENTER NO OF PERSONS FAILED TO LOG IN :"))
+for i in range(0,n2):
+    p2 = input("ENTER THE PERSONS LOGGED IN:")
+    ip2 = input("ENTER IP:")
+    f.add((p2,ip2))
+n3 = int(input("ENTER NO OF PERSONS BLACKLISTED :"))
+for i in range(0,n3):
+    p3 = input("ENTER THE PERSON BLACKLISTED:")
+    ip3 = input("ENTER IP:")
+    b.add((p3,ip3))
+print("IPs IN SUCCESS AND FAILED LOGINS BUT NOT IN BLACKLISTED :")
+print((l & f) - b)
+print("IPs ATTEMPTED BUT NEVER SUCCEEDED :",f-l)
+print("IPs BLACKLISTED AND NEVER ATTEMPTED LOGINS:",b-l)
